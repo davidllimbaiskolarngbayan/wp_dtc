@@ -23,7 +23,7 @@ add_filter('http_request_args', function ($args, $url) {
         $args['headers']['X-DTC-Key'] = DTC_API_KEY;
         $args['headers']['Accept'] = 'application/json';
 
-        if (defined('DTC_API_CA_CERT')) {
+        if (defined('DTC_API_CA_CERT') && DTC_API_CA_CERT !== '') {
             $args['sslcertificates'] = DTC_API_CA_CERT;
         }
     }

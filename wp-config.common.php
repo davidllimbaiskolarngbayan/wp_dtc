@@ -66,20 +66,25 @@ define( 'SECURE_AUTH_SALT', dtc_get_required_env( 'WP_SECURE_AUTH_SALT' ) );
 define( 'LOGGED_IN_SALT', dtc_get_required_env( 'WP_LOGGED_IN_SALT' ) );
 define( 'NONCE_SALT', dtc_get_required_env( 'WP_NONCE_SALT' ) );
 
+// Managed MySQL hosts (e.g. Azure Database for MySQL) require TLS; set DB_SSL=true to enable it.
+if ( in_array( strtolower( (string) dtc_get_optional_env( 'DB_SSL' ) ), array( '1', 'true', 'yes', 'on' ), true ) ) {
+	define( 'MYSQL_CLIENT_FLAGS', MYSQLI_CLIENT_SSL );
+}
+
 $table_prefix = 'wp_';
 
 define( 'WP_DEBUG', false );
 define( 'DTC_API_URL', dtc_get_required_env( 'DTC_API_URL' ) );
 define( 'DTC_API_KEY', dtc_get_required_env( 'DTC_API_KEY' ) );
 
+// Optional CA bundle for pinning a self-signed DTC API certificate (local dev). Leave unset
+// when the API uses a publicly trusted certificate so WordPress falls back to its own CA bundle.
 $dtc_api_ca_cert = dtc_get_optional_env( 'DTC_API_CA_CERT' );
 
-if ( null === $dtc_api_ca_cert ) {
-	$dtc_api_ca_cert = __DIR__ . '/certs/dtc-api-ca.crt';
-}
+if ( null !== $dtc_api_ca_cert ) {
+	if ( ! is_file( $dtc_api_ca_cert ) || ! is_readable( $dtc_api_ca_cert ) ) {
+		throw new RuntimeException( 'The DTC API CA certificate is missing or unreadable.' );
+	}
 
-if ( ! is_file( $dtc_api_ca_cert ) || ! is_readable( $dtc_api_ca_cert ) ) {
-	throw new RuntimeException( 'The DTC API CA certificate is missing or unreadable.' );
+	define( 'DTC_API_CA_CERT', $dtc_api_ca_cert );
 }
-
-define( 'DTC_API_CA_CERT', $dtc_api_ca_cert );
