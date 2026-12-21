@@ -99,7 +99,7 @@ function dtc_registration_url_for_store_slug(string $slug = ''): string
 {
     $url = home_url('/register-your-tyres/');
     $slug = sanitize_title($slug);
-    return dtc_is_registration_store_slug($slug) ? add_query_arg('stores', $slug, $url) : $url;
+    return $slug !== '' && dtc_registration_store_selection($slug) !== null ? add_query_arg('stores', $slug, $url) : $url;
 }
 
 function dtc_registration_qr_image_url(string $registrationUrl, int $size = 220): string
