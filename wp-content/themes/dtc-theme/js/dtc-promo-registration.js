@@ -92,7 +92,7 @@
         if (campaign) {
             promoEyebrow.textContent = campaign.name;
             promoTitle.textContent = campaign.title;
-            promoDescription.textContent = 'Buy four qualifying tyres with rim size ' + settings.minimum_rim +
+            promoDescription.textContent = 'Buy ' + settings.required_quantity + ' qualifying tyres with rim size ' + settings.minimum_rim +
                 ' inches or above. Eligible purchases must be made from ' + formatPromoDate(campaign.start_date) +
                 ' to ' + formatPromoDate(campaign.end_date) +
                 ' at a participating DTC store. Your registration and invoice will be reviewed before approval.';

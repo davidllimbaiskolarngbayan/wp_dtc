@@ -5,6 +5,7 @@ html:has(body.dtc-promotions-page) { background: #000; }
 .dtc-promotions,
 .dtc-promotions * { box-sizing: border-box; }
 .dtc-promotions { max-width: 1240px; margin: 0 auto; padding: 36px 20px 72px; color: #202533; font-size: 16px; line-height: 1.6; }
+.dtc-promotions__notice { margin: 0 0 20px; padding: 14px 18px; border-radius: 12px; border: 1px solid #f0c36d; background: #fff7e0; color: #5c4300; font-weight: 600; }
 .dtc-promotions__hero { display: grid; gap: 32px; align-items: center; overflow: hidden; padding: clamp(28px, 5vw, 62px); border-radius: 20px; background: radial-gradient(ellipse at 85% 50%, rgba(31, 75, 150, .72), transparent 42%), linear-gradient(125deg, #071b43, #0b2a63 65%, #123a86); color: #fff; }
 .dtc-promotions__hero-copy { max-width: 660px; }
 .dtc-promotions__eyebrow { margin: 0 0 10px; color: #0b3d91; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }

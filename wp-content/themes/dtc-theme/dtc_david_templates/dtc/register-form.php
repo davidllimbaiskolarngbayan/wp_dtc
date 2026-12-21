@@ -108,9 +108,9 @@ $promoSettings = dtc_efuel_promo_settings();
             <div class="dtc-promo-registration" id="dtc-promo-registration" hidden>
                 <input type="hidden" name="validpromo" id="valid-promo" value="0">
                 <div class="dtc-promo-registration__banner">
-                    <p class="dtc-promo-registration__eyebrow" id="dtc-promo-eyebrow">eFuel Voucher</p>
-                    <h3 id="dtc-promo-title">Get a &#8369;<?php echo number_format_i18n($promoSettings['voucher_amount']); ?> eFuel voucher</h3>
-                    <p id="dtc-promo-description">Buy four qualifying tyres with rim size <?php echo (int) $promoSettings['minimum_rim']; ?> inches or above. Eligible purchases must be made from <?php echo esc_html(mysql2date('F j, Y', $promoSettings['start_date'])); ?> to <?php echo esc_html(mysql2date('F j, Y', $promoSettings['end_date'])); ?> at a participating DTC store. Your registration and invoice will be reviewed before approval.</p>
+                    <p class="dtc-promo-registration__eyebrow" id="dtc-promo-eyebrow"><?php echo esc_html($promoSettings['campaigns'][0]['name'] ?? 'Promotion'); ?></p>
+                    <h3 id="dtc-promo-title"><?php echo esc_html($promoSettings['campaigns'][0]['title'] ?? ''); ?></h3>
+                    <p id="dtc-promo-description">Buy <?php echo (int) $promoSettings['required_quantity']; ?> qualifying tyres with rim size <?php echo (int) $promoSettings['minimum_rim']; ?> inches or above. Eligible purchases must be made from <?php echo esc_html(mysql2date('F j, Y', $promoSettings['start_date'])); ?> to <?php echo esc_html(mysql2date('F j, Y', $promoSettings['end_date'])); ?> at a participating DTC store. Your registration and invoice will be reviewed before approval.</p>
                 </div>
                 <div class="dtc-promo-registration__fields">
                     <label for="promo-assisted-person">Assisted Person</label>
