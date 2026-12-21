@@ -1396,19 +1396,20 @@ add_filter( 'style_loader_src', 'ewp_remove_script_version', 15, 1 );
 
             if ($validPromo && (! $assistedPerson || ! $promoConfirmed || ! $promoTermsAccepted)) {
                 wp_send_json_error([
-                    'message' => 'Complete the eFuel promotion confirmation before submitting.',
+                    'message' => 'Complete the voucher promotion confirmation before submitting.',
                     'code' => 4,
                 ], 422);
             }
 
+            // Every registration must carry its sales invoice; the API also enforces this.
             $filetoUpload = '';
             $invoiceMime = '';
             $invoiceExtension = '';
             $invoice = $_FILES['invoice'] ?? null;
             $invoiceError = $invoice ? (int) ($invoice['error'] ?? UPLOAD_ERR_NO_FILE) : UPLOAD_ERR_NO_FILE;
-            if ($validPromo && $invoiceError === UPLOAD_ERR_NO_FILE) {
+            if ($invoiceError === UPLOAD_ERR_NO_FILE) {
                 wp_send_json_error([
-                    'message' => 'Please upload your sales invoice or receipt for the eFuel promotion.',
+                    'message' => 'Please upload your sales invoice or receipt.',
                     'code' => 4,
                 ], 422);
             }

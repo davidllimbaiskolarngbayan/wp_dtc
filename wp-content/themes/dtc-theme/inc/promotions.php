@@ -11,8 +11,8 @@ function dtc_promo_default_settings(): array
 {
     return [
         'enabled' => 1,
-        'name' => 'eFuel Voucher',
-        'title' => 'Get a ₱1,000 eFuel voucher',
+        'name' => 'Voucher',
+        'title' => 'Get a ₱1,000 voucher',
         'start_date' => '2026-08-01',
         'end_date' => '2026-10-31',
         'minimum_rim' => 17,
@@ -146,7 +146,7 @@ function dtc_promo_render_settings_page(): void
     ?>
     <div class="wrap">
         <h1>Promotion</h1>
-        <p>Controls the eFuel promotion shown on the <a href="<?php echo esc_url(home_url('/promotions/')); ?>">Promotions page</a> and the promo section of the tyre registration form. Changes apply immediately.</p>
+        <p>Controls the voucher promotion shown on the <a href="<?php echo esc_url(home_url('/promotions/')); ?>">Promotions page</a> and the promo section of the tyre registration form. Changes apply immediately.</p>
         <p><strong>Current status:</strong> <?php echo esc_html($statusLabels[$status]); ?> (today is <?php echo esc_html(current_time('Y-m-d')); ?>)</p>
         <?php settings_errors(DTC_PROMO_OPTION); ?>
         <form method="post" action="options.php">
@@ -198,13 +198,13 @@ function dtc_promotions_shortcode(): string
             <div class="dtc-promotions__hero-copy">
                 <p class="dtc-promotions__eyebrow">DTC tyre promotion</p>
                 <h1>Make your next tyre change count.</h1>
-                <p>Get a <strong>&#8369;<?php echo number_format_i18n($promo['voucher_amount']); ?> eFuel voucher</strong> when you buy <?php echo esc_html($qtyWord); ?> qualifying tyres for rim size <?php echo $rim; ?> inches and above, from <?php echo esc_html(mysql2date('F j', $promo['start_date'])); ?> to <?php echo esc_html(mysql2date('F j, Y', $promo['end_date'])); ?>.</p>
+                <p>Get a <strong>&#8369;<?php echo number_format_i18n($promo['voucher_amount']); ?> voucher</strong> when you buy <?php echo esc_html($qtyWord); ?> qualifying tyres for rim size <?php echo $rim; ?> inches and above, from <?php echo esc_html(mysql2date('F j', $promo['start_date'])); ?> to <?php echo esc_html(mysql2date('F j, Y', $promo['end_date'])); ?>.</p>
                 <a class="dtc-promotions__hero-cta" href="<?php echo esc_url($registrationUrl); ?>">Register your tyres <span aria-hidden="true">&rarr;</span></a>
             </div>
-            <div class="dtc-promotions__reward" aria-label="Buy <?php echo esc_attr($qtyWord); ?> qualifying tyres, get a <?php echo esc_attr(number_format_i18n($promo['voucher_amount'])); ?> peso eFuel voucher">
+            <div class="dtc-promotions__reward" aria-label="Buy <?php echo esc_attr($qtyWord); ?> qualifying tyres, get a <?php echo esc_attr(number_format_i18n($promo['voucher_amount'])); ?> peso voucher">
                 <span class="dtc-promotions__reward-label">BUY <?php echo $qty; ?> QUALIFYING TYRES</span>
                 <span class="dtc-promotions__reward-value">&#8369;<?php echo number_format_i18n($promo['voucher_amount']); ?></span>
-                <span class="dtc-promotions__reward-caption">eFuel voucher</span>
+                <span class="dtc-promotions__reward-caption">voucher</span>
                 <span class="dtc-promotions__reward-rim">Buy <?php echo $qty; ?> · Rim <?php echo $rim; ?> inches and above</span>
             </div>
         </header>
@@ -247,7 +247,7 @@ function dtc_promotions_shortcode(): string
 
             <aside class="dtc-promotions__terms" aria-labelledby="dtc-promotions-terms-heading">
                 <h2 id="dtc-promotions-terms-heading">Promotion details</h2>
-                <p>Buy <?php echo esc_html($qtyWord); ?> qualifying tyres with a rim size of <?php echo $rim; ?> inches or above between <?php echo esc_html(mysql2date('F j, Y', $promo['start_date'])); ?> and <?php echo esc_html(mysql2date('F j, Y', $promo['end_date'])); ?> to be considered for a &#8369;<?php echo number_format_i18n($promo['voucher_amount']); ?> eFuel voucher. Eligible tyre models, participating stores, voucher issuance and redemption rules, and other exclusions must be confirmed with a DTC partner store. Purchase registration and invoice are subject to review. Availability may vary.</p>
+                <p>Buy <?php echo esc_html($qtyWord); ?> qualifying tyres with a rim size of <?php echo $rim; ?> inches or above between <?php echo esc_html(mysql2date('F j, Y', $promo['start_date'])); ?> and <?php echo esc_html(mysql2date('F j, Y', $promo['end_date'])); ?> to be considered for a &#8369;<?php echo number_format_i18n($promo['voucher_amount']); ?> voucher. Eligible tyre models, participating stores, voucher issuance and redemption rules, and other exclusions must be confirmed with a DTC partner store. Purchase registration and invoice are subject to review. Availability may vary.</p>
             </aside>
         </section>
     </main>

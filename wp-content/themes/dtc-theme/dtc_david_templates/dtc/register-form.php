@@ -80,6 +80,11 @@ $promoSettings = dtc_efuel_promo_settings();
                     </select>
                     <input type="text" name="date_of_purchase" id="date_purchase_picker" required readonly placeholder="* <?php _e('Date of Purchase', HATT_TEXTDOMAIN); ?>" aria-label="Date of purchase" data-parsley-required-message="Please select the date of purchase">
                     <input type="text" name="receipt" id="receipt" maxlength="25" required placeholder="* <?php _e('Receipt Number', HATT_TEXTDOMAIN); ?>" aria-label="Receipt number" data-parsley-required-message="Please enter your receipt number">
+                    <div class="dtc-invoice-upload">
+                        <label class="dtc-invoice-upload__label" for="invoice">* <?php _e('Upload your sales invoice or receipt', HATT_TEXTDOMAIN); ?></label>
+                        <input type="file" id="invoice" name="invoice" required accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" aria-describedby="invoice-help" data-parsley-required-message="Please upload your sales invoice or receipt">
+                        <p class="dtc-invoice-upload__help" id="invoice-help"><?php _e('Accepted: JPG, PNG, or PDF. Maximum file size: 5 MB.', HATT_TEXTDOMAIN); ?></p>
+                    </div>
                 </div>
 
                 <div class="dtc-section">
@@ -115,10 +120,6 @@ $promoSettings = dtc_efuel_promo_settings();
                 <div class="dtc-promo-registration__fields">
                     <label for="promo-assisted-person">Assisted Person</label>
                     <input type="text" id="promo-assisted-person" name="promo[assisted_person]" maxlength="100" autocomplete="off" data-parsley-required-message="Please enter the assisted person's name">
-
-                    <label class="dtc-promo-registration__file-label" for="promo-invoice">Upload your sales invoice or receipt</label>
-                    <input type="file" id="promo-invoice" name="invoice" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" data-parsley-required-message="Please upload your sales invoice or receipt">
-                    <p class="dtc-promo-registration__help">Accepted: JPG, PNG, or PDF. Maximum file size: 5 MB.</p>
 
                     <label class="dtc-promo-registration__consent">
                         <input type="checkbox" id="promo-confirm" name="promo[confirm]" value="1" data-parsley-required-message="Please confirm your registration details match your sales invoice">

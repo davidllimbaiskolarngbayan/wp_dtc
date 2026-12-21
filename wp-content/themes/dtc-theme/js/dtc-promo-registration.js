@@ -16,13 +16,12 @@
     var province = document.getElementById('province');
     var store = document.getElementById('find_retailer');
     var assistedPerson = document.getElementById('promo-assisted-person');
-    var invoice = document.getElementById('promo-invoice');
     var confirmation = document.getElementById('promo-confirm');
     var terms = document.getElementById('promo-terms');
     var promoEyebrow = document.getElementById('dtc-promo-eyebrow');
     var promoTitle = document.getElementById('dtc-promo-title');
     var promoDescription = document.getElementById('dtc-promo-description');
-    var requiredFields = [assistedPerson, invoice, confirmation, terms];
+    var requiredFields = [assistedPerson, confirmation, terms];
     var wasQualified = false;
 
     function selectedDateIso() {
@@ -103,7 +102,6 @@
 
         if (wasQualified && !eligible) {
             assistedPerson.value = '';
-            invoice.value = '';
             confirmation.checked = false;
             terms.checked = false;
         }

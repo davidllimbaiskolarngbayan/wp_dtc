@@ -285,6 +285,33 @@ body:has(#dtc-register-wrapper) #wapper.main-wrapper {
     font-size: 12px;
 }
 
+/* Sales invoice upload (required for every registration, lives in the tyre details section). */
+#dtc-register-form .dtc-invoice-upload {
+    display: grid;
+    gap: .4rem;
+    margin: .25rem 0 .75rem;
+}
+
+#dtc-register-form .dtc-invoice-upload__label {
+    margin: 0;
+    color: #282d35;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#dtc-register-form .dtc-invoice-upload input[type=file] {
+    height: auto !important;
+    min-height: 48px;
+    margin-bottom: 0 !important;
+    padding: .65rem;
+}
+
+#dtc-register-form .dtc-invoice-upload__help {
+    margin: 0;
+    color: #626b78;
+    font-size: 12px;
+}
+
 #dtc-register-form .dtc-promo-registration__consent {
     display: flex;
     align-items: flex-start;
