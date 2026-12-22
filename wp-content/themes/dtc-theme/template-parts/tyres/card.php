@@ -31,7 +31,7 @@ $feats = ($feats && !is_wp_error($feats)) ? $feats : [];
         </div>
         <div class="dtc-pcard__body">
             <div class="dtc-pcard__brand">DTC</div>
-            <h4 class="dtc-pcard__name"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
+            <h2 class="dtc-pcard__name"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
             <p class="dtc-pcard__excerpt"><?php echo esc_html(get_field('short_description')); ?></p>
         </div>
         <div class="dtc-pcard__footer">

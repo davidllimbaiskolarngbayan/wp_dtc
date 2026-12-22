@@ -190,7 +190,7 @@ function dtc_promotions_shortcode(): string
 
     ob_start();
     ?>
-    <main class="dtc-promotions">
+    <div class="dtc-promotions">
         <?php if (isset($notices[$status])) : ?>
             <div class="dtc-promotions__notice" role="status"><?php echo esc_html($notices[$status]); ?></div>
         <?php endif; ?>
@@ -245,12 +245,12 @@ function dtc_promotions_shortcode(): string
                 </div>
             </section>
 
-            <aside class="dtc-promotions__terms" aria-labelledby="dtc-promotions-terms-heading">
+            <section class="dtc-promotions__terms" aria-labelledby="dtc-promotions-terms-heading">
                 <h2 id="dtc-promotions-terms-heading">Promotion details</h2>
                 <p>Buy <?php echo esc_html($qtyWord); ?> qualifying tyres with a rim size of <?php echo $rim; ?> inches or above between <?php echo esc_html(mysql2date('F j, Y', $promo['start_date'])); ?> and <?php echo esc_html(mysql2date('F j, Y', $promo['end_date'])); ?> to be considered for a &#8369;<?php echo number_format_i18n($promo['voucher_amount']); ?> voucher. Eligible tyre models, participating stores, voucher issuance and redemption rules, and other exclusions must be confirmed with a DTC partner store. Purchase registration and invoice are subject to review. Availability may vary.</p>
-            </aside>
+            </section>
         </section>
-    </main>
+    </div>
     <?php
 
     return (string) ob_get_clean();

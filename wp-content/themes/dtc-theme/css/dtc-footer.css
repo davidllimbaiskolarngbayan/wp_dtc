@@ -28,6 +28,9 @@
     text-transform: none;
 }
 .dtc-footer__brand p { margin: 0 0 28px; color: #fff; }
+/* Inline links keep a 24px minimum target (WCAG 2.5.8). */
+.dtc-footer__brand p a { display: inline-block; min-height: 24px; padding: 4px 0; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.dtc-footer__brand p a:hover, .dtc-footer__brand p a:focus-visible { color: #fbbd00; }
 .dtc-footer__button {
     display: inline-flex;
     min-height: 48px;
@@ -68,9 +71,11 @@
     gap: 18px 30px;
 }
 .dtc-footer__copy { margin: 0; color: #fff; font-size: 14px; font-weight: 600; }
-.dtc-footer__legal-links { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.dtc-footer__legal-links a { color: #fff; font-size: 14px; text-decoration: none; }
-.dtc-footer__legal-links a:not(:last-child)::after { content: "|"; margin-left: 8px; color: #fff; }
+.dtc-footer__legal-links { grid-column: 2 / -1; }
+.dtc-footer__legal-links ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 0; padding: 0; list-style: none; }
+.dtc-footer__legal-links li { display: inline-flex; align-items: center; }
+.dtc-footer__legal-links a { display: inline-block; min-height: 24px; padding: 4px 0; color: #fff; font-size: 14px; line-height: 16px; text-decoration: none; }
+.dtc-footer__legal-links li:not(:last-child)::after { content: "|"; margin-left: 8px; color: #fff; }
 .dtc-footer__legal-links a:hover, .dtc-footer__legal-links a:focus-visible { color: #fbbd00; text-decoration: underline; }
 
 body.dtc-legal-page-view,

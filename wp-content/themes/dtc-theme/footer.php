@@ -14,7 +14,7 @@ $footer_legal_links = [
     ['slug' => 'terms-and-conditions', 'label' => 'Terms & Conditions of Trade'],
 ];
 ?>
-</div>
+</main>
 <footer class="dtc-footer">
     <div class="dtc-footer__container">
         <div class="dtc-footer__grid">
@@ -75,6 +75,7 @@ $footer_legal_links = [
         <div class="dtc-footer__bottom">
             <p class="dtc-footer__copy">&copy; <?php echo esc_html(wp_date('Y')); ?> <?php echo esc_html(get_bloginfo('name')); ?>. All rights reserved.</p>
             <nav class="dtc-footer__legal-links" aria-label="Legal information">
+                <ul>
                 <?php foreach ($footer_legal_links as $legal_link) : ?>
                     <?php
                     $legal_page = get_page_by_path($legal_link['slug']);
@@ -82,8 +83,9 @@ $footer_legal_links = [
                         continue;
                     }
                     ?>
-                    <a href="<?php echo esc_url(get_permalink($legal_page)); ?>"><?php echo esc_html($legal_link['label']); ?></a>
+                    <li><a href="<?php echo esc_url(get_permalink($legal_page)); ?>"><?php echo esc_html($legal_link['label']); ?></a></li>
                 <?php endforeach; ?>
+                </ul>
             </nav>
         </div>
     </div>

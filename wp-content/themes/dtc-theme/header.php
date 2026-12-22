@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en-MY" >
+<html <?php language_attributes(); ?>>
 	<head>
 		<!-- TODO: show site verification based on site locale -->
 		<!-- <meta name="google-site-verification" content="CeRcTVRQNFEEM6rMmLS7sPCqu4_gASIwQH1tD9XpzRc" /> -->
 		<meta name="facebook-domain-verification" content="5uzcptwuym4fyqt9o2tcak8e041b13" />
 		<meta name="baidu-site-verification" content="9rcOJxv5jO" />
 		<meta charset="<?php bloginfo('charset'); ?>">
-		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title><?php wp_title('|', true, 'right'); ?></title>
 		<link rel="profile" href="http://gmpg.org/xfn/11">
 		<link rel="pingback" href="<?php bloginfo('pingback_url'); ?>">
@@ -49,6 +49,7 @@
 		<script>window.dataLayer = window.dataLayer || [];</script>
 	</head>
 	<body <?php body_class(array(SITE_LOCALE, SITE_LANG) ); ?> data-spy="scroll" data-target=".navbar" data-offset="75">
+	<a class="skip-link screen-reader-text" href="#wapper">Skip to main content</a>
 
 	
 
@@ -63,7 +64,7 @@
 	<?php get_template_part('template-parts/header', 'site'); ?>
 	<div id="ie_eos" style="display:none;border-color: rgb(235, 204, 209); padding: 20px 18px; text-align: center; color: rgb(169, 68, 66); font-weight: bold; background-color: rgb(242, 222, 222); position:absolute; width:100%; top:4.6em; z-index:1000;"></div> 
 	<?php do_action('ht_banner_before_content'); ?>
-	<div id="wapper" class="main-wrapper <?php echo $post->post_name ?? ''; ?>">
+	<main id="wapper" class="main-wrapper <?php echo esc_attr($post->post_name ?? ''); ?>" tabindex="-1">
 	
 <script>
 

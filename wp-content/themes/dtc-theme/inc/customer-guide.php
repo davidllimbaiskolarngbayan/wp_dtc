@@ -21,7 +21,7 @@ function dtc_customer_guide_shortcode(): string
 
     ob_start();
     ?>
-    <main class="dtc-customer-guide">
+    <div class="dtc-customer-guide">
         <header class="dtc-customer-guide__hero">
             <p class="dtc-customer-guide__eyebrow">DTC customer support</p>
             <h1>Tyre, warranty &amp; claim guide</h1>
@@ -67,14 +67,14 @@ function dtc_customer_guide_shortcode(): string
                 </ul>
                 <p class="dtc-customer-guide__note">The status shown online is an eligibility check, not a guarantee that a claim will be approved. DTC will review the submitted information.</p>
             </div>
-            <aside class="dtc-customer-guide__qr">
+            <div class="dtc-customer-guide__qr">
                 <?php if ($qrUrl) : ?>
                     <img src="<?php echo esc_url($qrUrl); ?>" alt="QR code linking to the DTC tyre registration form" loading="lazy" referrerpolicy="no-referrer" width="220" height="220">
                 <?php endif; ?>
                 <h3>Scan to register</h3>
                 <p>Open the registration form on your phone.</p>
                 <a href="<?php echo esc_url($registrationUrl); ?>">Open registration form</a>
-            </aside>
+            </div>
         </section>
 
         <section class="dtc-customer-guide__faqs" aria-labelledby="dtc-customer-faq-heading">
@@ -106,7 +106,7 @@ function dtc_customer_guide_shortcode(): string
                 <p>For help with a warranty or claim, use <a href="<?php echo esc_url($checkUrl); ?>">Check Warranty</a> or <a href="<?php echo esc_url(home_url('/contact-us/')); ?>">contact DTC</a>.</p>
             <?php endif; ?>
         </section>
-    </main>
+    </div>
     <?php
     return (string) ob_get_clean();
 }

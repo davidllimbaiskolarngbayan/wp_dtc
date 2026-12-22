@@ -28,6 +28,7 @@ for ($i = 1; $i <= 5; $i++) {
 ?>
 
 <div class="dtc-home">
+    <h1 class="screen-reader-text"><?php echo esc_html(get_bloginfo('name')); ?> &ndash; tyres, warranty registration and partner stores</h1>
 
     <?php if ($banners) : ?>
         <section class="dtc-slider dtc-hero" data-dtc-slider data-autoplay="6000" aria-roledescription="carousel" aria-label="Featured banners">

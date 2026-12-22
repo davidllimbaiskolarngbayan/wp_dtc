@@ -3,9 +3,9 @@ get_header();
 
 $sidebar_links = dtc_legal_sidebar_links((int) get_queried_object_id());
 ?>
-<main id="maincontent" class="dtc-legal-page">
+<div id="maincontent" class="dtc-legal-page">
     <div class="dtc-legal-page__layout">
-        <nav class="dtc-legal-page__nav" aria-label="Legal information">
+        <nav class="dtc-legal-page__nav" aria-label="Legal pages">
             <ul>
                 <?php foreach ($sidebar_links as $link) : ?>
                     <li<?php echo $link['current'] ? ' class="is-current"' : ''; ?>>
@@ -22,5 +22,5 @@ $sidebar_links = dtc_legal_sidebar_links((int) get_queried_object_id());
             <?php endwhile; ?>
         </article>
     </div>
-</main>
+</div>
 <?php get_footer(); ?>

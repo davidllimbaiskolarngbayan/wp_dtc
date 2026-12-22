@@ -239,7 +239,7 @@ body:has(#dtc-register-wrapper) #wapper.main-wrapper {
     text-transform: uppercase;
 }
 
-#dtc-register-form .dtc-promo-registration__banner h3 {
+#dtc-register-form .dtc-promo-registration__banner h2 {
     margin: 0 0 .6rem;
     color: #fff;
     font-size: clamp(22px, 3vw, 30px);

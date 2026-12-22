@@ -19,7 +19,7 @@ $promoSettings = dtc_efuel_promo_settings();
         </header>
 
         <div class="dtc-panel">
-            <h3 class="dtc-panel-header"><span class="dtc-panel-step" aria-hidden="true">01</span><?php _e('Your Details', HATT_TEXTDOMAIN); ?></h3>
+            <h2 class="dtc-panel-header"><span class="dtc-panel-step" aria-hidden="true">01</span><?php _e('Your Details', HATT_TEXTDOMAIN); ?></h2>
             <div class="dtc-panel-body dtc-grid">
                 <div class="dtc-section">
                     <p class="dtc-title-header"><?php _e('Your Name', HATT_TEXTDOMAIN); ?></p>
@@ -36,7 +36,7 @@ $promoSettings = dtc_efuel_promo_settings();
         </div>
 
         <div class="dtc-panel">
-            <h3 class="dtc-panel-header"><span class="dtc-panel-step" aria-hidden="true">02</span><?php _e('Purchase &amp; Tyre Details', HATT_TEXTDOMAIN); ?></h3>
+            <h2 class="dtc-panel-header"><span class="dtc-panel-step" aria-hidden="true">02</span><?php _e('Purchase &amp; Tyre Details', HATT_TEXTDOMAIN); ?></h2>
             <div class="dtc-panel-body dtc-grid dtc-grid-3">
                 <div class="dtc-section">
                     <p class="dtc-title-header"><?php _e('About your vehicle', HATT_TEXTDOMAIN); ?></p>
@@ -114,7 +114,7 @@ $promoSettings = dtc_efuel_promo_settings();
                 <input type="hidden" name="validpromo" id="valid-promo" value="0">
                 <div class="dtc-promo-registration__banner">
                     <p class="dtc-promo-registration__eyebrow" id="dtc-promo-eyebrow"><?php echo esc_html($promoSettings['campaigns'][0]['name'] ?? 'Promotion'); ?></p>
-                    <h3 id="dtc-promo-title"><?php echo esc_html($promoSettings['campaigns'][0]['title'] ?? ''); ?></h3>
+                    <h2 id="dtc-promo-title"><?php echo esc_html($promoSettings['campaigns'][0]['title'] ?? ''); ?></h2>
                     <p id="dtc-promo-description">Buy <?php echo (int) $promoSettings['required_quantity']; ?> qualifying tyres with rim size <?php echo (int) $promoSettings['minimum_rim']; ?> inches or above. Eligible purchases must be made from <?php echo esc_html(mysql2date('F j, Y', $promoSettings['start_date'])); ?> to <?php echo esc_html(mysql2date('F j, Y', $promoSettings['end_date'])); ?> at a participating DTC store. Your registration and invoice will be reviewed before approval.</p>
                 </div>
                 <div class="dtc-promo-registration__fields">
