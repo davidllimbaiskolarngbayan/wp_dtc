@@ -71,11 +71,9 @@
     gap: 18px 30px;
 }
 .dtc-footer__copy { margin: 0; color: #fff; font-size: 14px; font-weight: 600; }
-.dtc-footer__legal-links { grid-column: 2 / -1; }
-.dtc-footer__legal-links ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 0; padding: 0; list-style: none; }
-.dtc-footer__legal-links li { display: inline-flex; align-items: center; }
+.dtc-footer__legal-links { display: flex; flex-wrap: wrap; align-items: center; grid-column: 2 / -1; gap: 0 8px; }
 .dtc-footer__legal-links a { display: inline-block; min-height: 24px; padding: 4px 0; color: #fff; font-size: 14px; line-height: 16px; text-decoration: none; }
-.dtc-footer__legal-links li:not(:last-child)::after { content: "|"; margin-left: 8px; color: #fff; }
+.dtc-footer__legal-links a:not(:last-child)::after { content: "|"; margin-left: 8px; color: #fff; }
 .dtc-footer__legal-links a:hover, .dtc-footer__legal-links a:focus-visible { color: #fbbd00; text-decoration: underline; }
 
 body.dtc-legal-page-view,

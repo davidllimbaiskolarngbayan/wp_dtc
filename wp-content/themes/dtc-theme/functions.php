@@ -468,7 +468,7 @@ function yoastMetadesc($defaultMeta) {
 
    global $wp_query;
 
-	switch ($wp_query->query_vars['category']) {
+	switch ($wp_query->query_vars['category'] ?? '') {
 		case 'passenger-tyres':
 			$desc = "Passenger Tyre - Checkout David Tyre Company Passenger Tyres Online in India. See David Tyre Company Passenger Tyre specifications, tyre sizes, features & benefits.";
 			break;		
@@ -493,7 +493,7 @@ function yoastMetadesc($defaultMeta) {
 function yoastMetatitle($defaultMeta) {
    global $wp_query;
 
-	switch ($wp_query->query_vars['category']) {
+	switch ($wp_query->query_vars['category'] ?? '') {
 		case 'passenger-tyres':
 			$title = "Passenger Tyre | David Tyre Company Passenger Tyres Online in India";
 			break;		
@@ -517,25 +517,25 @@ function yoastMetatitle($defaultMeta) {
 function yoastCanonical($defaultCan) {
    global $wp_query;
 
-	switch ($wp_query->query_vars['category']) {
+	switch ($wp_query->query_vars['category'] ?? '') {
 		case 'passenger-tyres':
-			$title = "http://dtc.local/tyre/passenger-tyres";
+			$canonical = home_url(user_trailingslashit('/tyre/passenger-tyres'));
 			break;		
 
 		case 'performance-tyres':
-			$title = "http://dtc.local/tyre/performance-tyres";
+			$canonical = home_url(user_trailingslashit('/tyre/performance-tyres'));
 			break;
 
 		case 'suv-4x4-tyres':
-			$title = "http://dtc.local/tyre/suv-4x4-tyres";
+			$canonical = home_url(user_trailingslashit('/tyre/suv-4x4-tyres'));
 			break;
 		
 		default:
-			$title = $defaultMeta;
+			$canonical = $defaultCan;
 			break;
 	}
 
-	return $title;
+	return $canonical;
 }
 
 

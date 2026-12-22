@@ -16,6 +16,26 @@ if (! function_exists('dtc_wfa_market_locale')) {
     }
 }
 
+add_filter('wpseo_title', function ($title) {
+    if (! defined('SITE_LOCALE') || SITE_LOCALE !== 'en' || ! is_front_page()) {
+        return $title;
+    }
+
+    $siteName = trim((string) get_bloginfo('name'));
+    $title = trim((string) $title);
+
+    return $siteName !== '' && ($title === '' || $title === $siteName)
+        ? $siteName . ' | Tyres, Auto Care & Fleet Solutions'
+        : $title;
+});
+add_filter('wpseo_metadesc', function ($description) {
+    if (! defined('SITE_LOCALE') || SITE_LOCALE !== 'en' || ! is_front_page() || trim((string) $description) !== '') {
+        return $description;
+    }
+
+    return 'Explore tyres for cars, SUVs, 4x4s, trucks and buses, with auto care, fleet support and warranty help from David Tyres Company.';
+});
+
 // Authenticate server-to-server requests to the DTC Laravel API.
 add_filter('http_request_args', function ($args, $url) {
     if (defined('DTC_API_URL') && defined('DTC_API_KEY') && strpos($url, DTC_API_URL) === 0) {
