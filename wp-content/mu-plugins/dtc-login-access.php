@@ -17,6 +17,24 @@ function dtc_login_access_allowed_ips() {
 	);
 }
 
+function dtc_login_access_normalize_ip( $value ) {
+	$value = trim( (string) $value );
+
+	if ( filter_var( $value, FILTER_VALIDATE_IP ) ) {
+		return $value;
+	}
+
+	if ( preg_match( '/^\[([^\]]+)\](?::\d+)?$/', $value, $matches ) ) {
+		return filter_var( $matches[1], FILTER_VALIDATE_IP ) ? $matches[1] : '';
+	}
+
+	if ( preg_match( '/^([0-9.]+):\d+$/', $value, $matches ) ) {
+		return filter_var( $matches[1], FILTER_VALIDATE_IP ) ? $matches[1] : '';
+	}
+
+	return '';
+}
+
 function dtc_login_access_client_ip() {
 	$forwarded_for = isset( $_SERVER['HTTP_X_FORWARDED_FOR'] )
 		? trim( (string) $_SERVER['HTTP_X_FORWARDED_FOR'] )
@@ -24,12 +42,11 @@ function dtc_login_access_client_ip() {
 
 	if ( $forwarded_for !== '' ) {
 		$forwarded_ips = explode( ',', $forwarded_for );
-		$client_ip = trim( end( $forwarded_ips ) );
-		return filter_var( $client_ip, FILTER_VALIDATE_IP ) ? $client_ip : '';
+		return dtc_login_access_normalize_ip( end( $forwarded_ips ) );
 	}
 
 	$remote_ip = isset( $_SERVER['REMOTE_ADDR'] ) ? trim( (string) $_SERVER['REMOTE_ADDR'] ) : '';
-	return filter_var( $remote_ip, FILTER_VALIDATE_IP ) ? $remote_ip : '';
+	return dtc_login_access_normalize_ip( $remote_ip );
 }
 
 function dtc_login_access_is_allowed() {
