@@ -662,49 +662,6 @@ add_filter('wpseo_enable_xml_sitemap_transient_caching', '__return_false');
 function wpsecuritypolicy_remove_version() {return '';}
 add_filter('the_generator', 'wpsecuritypolicy_remove_version');
 
-/** Begin limit access to the login page to IP addresses in an array **/
-function getRealIpAddr(){
-	if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
-	{
-		$ip=$_SERVER['HTTP_CLIENT_IP'];
-	}
-	elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
-	{
-		$ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
-	}
-	else
-	{
-		$ip=$_SERVER['REMOTE_ADDR'];
-	}
-	return $ip;
-}
-  
-$whitelist = array(
-    "112.198.226.59"    => "DXC_Hannah",
-    "112.206.71.165"    => "GY_Ernee",
-    "128.77.24.192"    => "GY_Ernee2",
-    "167.232.235.15"    => "GY_Ernee3",
-    "112.206.97.57"    => "GY_Lance",
-	"152.32.98.144"    => "DXC_David",
-	"110.235.183.41" => "DXC_Lessa",
-	"136.226.235.16" => "DXC_Lessa"
-);
-
-$current_uri =  $_SERVER['REQUEST_URI'];
-if( preg_match("/\/secure_login_1223/i", $current_uri) ){
-    $show_login = false;
-    foreach($whitelist as $ip_to_check => $identifier){
-        if (preg_match("/" . $ip_to_check . "/i", getRealIpAddr())) {
-            $show_login = true;
-            break; // No need to continue once a match is found
-        }
-    }
-    if($show_login == false){
-        wp_die("Access to this page is not allowed.");
-    }   
-}
-/** End limit access to the login page to IP addresses in an array **/
-
 /**
  * Redirect to the homepage all users trying to access feeds.
  */
