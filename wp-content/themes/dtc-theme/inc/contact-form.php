@@ -14,46 +14,24 @@ if (!function_exists('dtc_contact_smtp_settings')) {
         }
 
         $loaded = true;
-        $app_root = trailingslashit(dirname(untrailingslashit(ABSPATH))) . 'dtc';
-        $autoload_path = $app_root . '/vendor/autoload.php';
-
-        if (!is_readable($app_root . '/.env') || !is_readable($autoload_path)) {
-            error_log('DTC SMTP configuration is unavailable: the sibling DTC .env or Composer autoloader is missing.');
-            return null;
-        }
-
-        require_once $autoload_path;
-
-        if (!class_exists('Dotenv\\Dotenv')) {
-            error_log('DTC SMTP configuration is unavailable: phpdotenv could not be loaded.');
-            return null;
-        }
-
-        \Dotenv\Dotenv::createMutable($app_root)->safeLoad();
-
         $get_env = static function ($key) {
-            if (isset($_ENV[$key])) {
-                return trim((string) $_ENV[$key]);
+            $value = function_exists('dtc_get_optional_env') ? dtc_get_optional_env($key) : null;
+            if (null === $value) {
+                $value = $_ENV[$key] ?? $_SERVER[$key] ?? getenv($key);
             }
 
-            if (isset($_SERVER[$key])) {
-                return trim((string) $_SERVER[$key]);
-            }
-
-            $value = getenv($key);
-
-            return $value === false ? '' : trim((string) $value);
+            return is_string($value) ? trim($value) : '';
         };
 
-        $mailer = strtolower($get_env('MAIL_MAILER'));
-        $host = $get_env('MAIL_HOST');
-        $port = filter_var($get_env('MAIL_PORT'), FILTER_VALIDATE_INT, [
+        $mailer = strtolower($get_env('WP_SMTP_MAILER'));
+        $host = $get_env('WP_SMTP_HOST');
+        $port = filter_var($get_env('WP_SMTP_PORT'), FILTER_VALIDATE_INT, [
             'options' => ['min_range' => 1, 'max_range' => 65535],
         ]);
-        $username = $get_env('MAIL_USERNAME');
-        $password = $get_env('MAIL_PASSWORD');
-        $from = $get_env('MAIL_FROM_ADDRESS');
-        $encryption = strtolower($get_env('MAIL_ENCRYPTION'));
+        $username = $get_env('WP_SMTP_USERNAME');
+        $password = $get_env('WP_SMTP_PASSWORD');
+        $from = $get_env('WP_SMTP_FROM_ADDRESS');
+        $encryption = strtolower($get_env('WP_SMTP_ENCRYPTION'));
 
         if (
             $mailer !== 'smtp'
@@ -65,12 +43,12 @@ if (!function_exists('dtc_contact_smtp_settings')) {
             || $password === 'null'
             || !is_email($from)
         ) {
-            error_log('DTC SMTP configuration is incomplete or invalid; Contact Form 7 mail will fail instead of using an unconfigured fallback.');
+            error_log('WordPress SMTP settings are incomplete or invalid; outgoing email is unavailable until WP_SMTP_* app settings are configured.');
             return null;
         }
 
         if (!in_array($encryption, ['tls', 'ssl'], true)) {
-            error_log('DTC SMTP encryption must be set to tls or ssl in the DTC .env file.');
+            error_log('WP_SMTP_ENCRYPTION must be set to tls or ssl.');
             return null;
         }
 
@@ -81,7 +59,7 @@ if (!function_exists('dtc_contact_smtp_settings')) {
             'password' => $password,
             'encryption' => $encryption,
             'from' => $from,
-            'from_name' => $get_env('MAIL_FROM_NAME') ?: get_bloginfo('name'),
+            'from_name' => $get_env('WP_SMTP_FROM_NAME') ?: get_bloginfo('name'),
         ];
 
         return $settings;

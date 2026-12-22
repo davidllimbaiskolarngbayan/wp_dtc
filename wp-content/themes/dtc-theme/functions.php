@@ -722,7 +722,7 @@ function add_attribs_to_scripts($tag, $handle, $src)
 //}
 
 /*
- * SMTP Mail sender help you to prevent mail goes to spam folder
+ * Send WordPress email through the configured SMTP provider.
  */
 if ( !function_exists('sc_smtp_mail_sender') ) :
  
