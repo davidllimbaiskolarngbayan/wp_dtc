@@ -49,7 +49,7 @@ function dtc_login_access_hide_default_login() {
 		wp_die( 'Not found.', '', array( 'response' => 404 ) );
 	}
 
-	if ( $request_path === '/dtc_login' && ! dtc_login_access_is_allowed() ) {
+	if ( $request_path === '/dtc_login_1223' && ! dtc_login_access_is_allowed() ) {
 		status_header( 403 );
 		nocache_headers();
 		wp_die( 'Access to this page is not allowed from your IP address.', 'Forbidden', array( 'response' => 403 ) );
@@ -73,13 +73,13 @@ function dtc_login_access_require_allowed_ip() {
 add_action( 'admin_init', 'dtc_login_access_require_allowed_ip', 1 );
 
 function dtc_login_access_login_url( $login_url ) {
-	return str_replace( '/wp-login.php', '/dtc_login', $login_url );
+	return str_replace( '/wp-login.php', '/dtc_login_1223', $login_url );
 }
 add_filter( 'login_url', 'dtc_login_access_login_url', 10, 1 );
 
 function dtc_login_access_site_url( $url, $path ) {
 	if ( is_string( $path ) && preg_match( '~(?:^|/)wp-login\.php(?:[?]|$)~', $path ) ) {
-		return str_replace( '/wp-login.php', '/dtc_login', $url );
+		return str_replace( '/wp-login.php', '/dtc_login_1223', $url );
 	}
 
 	return $url;
