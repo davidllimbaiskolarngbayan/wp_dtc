@@ -13,8 +13,7 @@
     padding: 0 clamp(16px, 5vw, 96px);
     box-sizing: border-box;
 }
-.dtc-header__utility a { color: var(--color-primary-yellow, #fbbd00); font-size: 14px; line-height: 1; text-decoration: none; }
-.dtc-header__utility .dtc-header__promo-link { color: var(--color-primary-yellow, #fbbd00); font-weight: 800; }
+.dtc-header__utility a { color: var(--color-primary-yellow, #fbbd00); font-size: 14px; font-weight: 700; line-height: 1; text-decoration: none; }
 .dtc-header__utility .dtc-header__promo-link + a { margin-left: 28px; }
 .dtc-header__utility a:hover, .dtc-header__utility a:focus-visible { color: var(--color-primary-yellow, #fbbd00); }
 .dtc-header__bar { position: relative; background: #000; border-bottom: 6px solid var(--color-primary-yellow, #fbbd00); }
