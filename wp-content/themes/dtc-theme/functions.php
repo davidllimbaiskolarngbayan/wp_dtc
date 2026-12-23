@@ -756,6 +756,17 @@ if ( !function_exists('sc_smtp_mail_sender') ) :
  
 endif;
 
+add_action('wp_mail_failed', function ($error) {
+    if (!$error instanceof WP_Error) {
+        return;
+    }
+
+    $message = $error->get_error_message('wp_mail_failed');
+    if ($message !== '') {
+        error_log('WordPress mail failed: ' . sanitize_text_field($message));
+    }
+});
+
 // function add_custom_http_header($args, $url) {
 //     // Add custom headers only for specific URLs
 //     if (strpos($url, 'wp-admin') !== false) {
