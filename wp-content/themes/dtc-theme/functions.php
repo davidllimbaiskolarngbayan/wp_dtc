@@ -31,6 +31,21 @@ require_once get_template_directory() . '/inc/accessibility.php';
 require_once get_template_directory() . '/inc/contact-form.php';
 require_once get_template_directory() . '/inc/password-reset-email.php';
 
+remove_action('wp_head', 'hatt_add_favicon');
+remove_action('wp_head', 'wp_site_icon');
+remove_action('admin_head', 'wp_site_icon');
+remove_action('login_head', 'wp_site_icon');
+
+function dtc_output_site_icon(): void
+{
+	$icon_url = get_template_directory_uri() . '/images/dtc-site-icon.svg';
+	echo '<link rel="icon" type="image/svg+xml" href="' . esc_url($icon_url) . '">' . "\n";
+}
+
+add_action('wp_head', 'dtc_output_site_icon', 1);
+add_action('admin_head', 'dtc_output_site_icon', 1);
+add_action('login_head', 'dtc_output_site_icon', 1);
+
 // Fallback so the tyre templates render even if inc/tyres.php does not define the icon.
 if (!function_exists('dtc_icon_check')) {
     function dtc_icon_check(): string
