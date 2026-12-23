@@ -344,7 +344,7 @@ if ( ! function_exists( 'admin_custom_script' ) ) {
     if ( ! function_exists( 'hatt_add_favicon' ) ) {
         function hatt_add_favicon() {
 
-            $favicon = Hatt()->get_option( 'favicon', get_template_directory_uri() . '/images/favicon.png' );
+            $favicon = get_template_directory_uri() . '/images/dtc-site-icon.svg';
             $ext     = pathinfo( $favicon, PATHINFO_EXTENSION );
             //if(strtolower($ext)=="pne")
             $type = "";
@@ -360,6 +360,9 @@ if ( ! function_exists( 'admin_custom_script' ) ) {
                     break;
                 case "gif":
                     $type = "image/gif";
+                    break;
+                case "svg":
+                    $type = "image/svg+xml";
                     break;
             }
             if ( $type ) {
