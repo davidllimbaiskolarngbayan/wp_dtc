@@ -29,6 +29,7 @@ require_once get_template_directory() . '/inc/promotions.php';
 require_once get_template_directory() . '/inc/about.php';
 require_once get_template_directory() . '/inc/accessibility.php';
 require_once get_template_directory() . '/inc/contact-form.php';
+require_once get_template_directory() . '/inc/password-reset-email.php';
 
 // Fallback so the tyre templates render even if inc/tyres.php does not define the icon.
 if (!function_exists('dtc_icon_check')) {
